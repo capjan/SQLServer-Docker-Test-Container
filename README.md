@@ -50,3 +50,10 @@ colima start mssql \
   --memory 6 \
   --disk 60
 ```
+
+mssql profil setzen
+
+```zsh
+docker context ls
+docker context use colima-mssql
+```
