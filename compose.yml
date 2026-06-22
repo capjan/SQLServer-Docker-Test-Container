@@ -1,9 +1,10 @@
-version: "3"
 services:
-    db:
-        image: "mcr.microsoft.com/mssql/server:2019-latest"
+    sql:
+        image: "mcr.microsoft.com/mssql/server:2022-latest"
+        platform: linux/amd64
+        container_name: "sqlserver"
         environment:
-            SA_PASSWORD: "Your_password123"
+            SA_PASSWORD: "Your_password123!"
             ACCEPT_EULA: "Y"
         ports:
           - '1431:1431'
