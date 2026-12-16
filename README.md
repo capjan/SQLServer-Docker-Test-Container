@@ -4,24 +4,28 @@ This repository contains a test environment for SQL-Server via Docker.
 
 ## Requirements
 
-* Up and running Docker Host and installed docker-compose orchestration.
+* Up and running Docker Host and Docker Compose v2.
 * Do NOT use this container in production environments without further configuration.
+
+## Local development
+
+Run `docker compose up -d` and check `docker compose logs -f sql` for readiness. Only the local machine can connect on port 1433. Run `docker compose down` to stop the service and keep the data directory. Existing databases retain their original password.
 
 ## Info
 
-* SQL-Server 2019
+* SQL Server 2022
 
 * Connection String
 
   ```
-  Server=localhost;Database=master;User=sa;Password=Your_password123;
+  Server=127.0.0.1,1433;Database=master;User Id=sa;Password=Your_password123!;TrustServerCertificate=True;
   ```
 
 * Stores the database data in a local folder: **sqlserver-data**
 
 * Check compose.yml for further information.
 
-* [SQL-Server image documentation on Docker Hub](https://hub.docker.com/_/microsoft-mssql-serverl)
+* [SQL-Server image documentation on Docker Hub](https://hub.docker.com/_/microsoft-mssql-server)
 
 ## macOS Setup
 
@@ -36,7 +40,7 @@ Installation von Colima mit docker und compose
 
 ```zsh
 brew install colima docker docker-compose
-````
+```
 
 Colima Profil für MSSQL mit vz+Rosetta erstellen
 
